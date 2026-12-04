@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TBARC Assessment · Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="brand-mark">T</div>
+      <div><p class="eyebrow">TBARC</p><h1>Assessment Administration</h1></div>
+    </header>
+    <section class="panel">
+      <h2>Administrator login</h2>
+      <p class="muted">Sign in with the administrator account created in Firebase Authentication.</p>
+      <form id="admin-login-form" class="stack">
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" type="email" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="admin-message" class="message" role="status"></p>
+      <section id="admin-dashboard" class="hidden">
+        <div class="row-between">
+          <h3>Participant registrations</h3>
+          <button id="admin-logout" type="button" class="secondary-button">Sign out</button>
+        </div>
+        <div id="participant-list" class="notice">Loading registrations…</div>
+      </section>
+    </section>
+    <footer>TBARC · Administrator area</footer>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

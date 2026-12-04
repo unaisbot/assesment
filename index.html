@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>TBARC Assessment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="brand-mark">T</div>
+      <div>
+        <p class="eyebrow">TBARC</p>
+        <h1>Assessment Portal</h1>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="welcome-title">
+      <p class="eyebrow">Participant access</p>
+      <h2 id="welcome-title">Welcome to your assessment</h2>
+      <p class="muted">Register with your name and wait for the administrator to approve your access.</p>
+
+      <div id="loading" class="notice">Connecting to the assessment portal…</div>
+
+      <form id="registration-form" class="stack hidden">
+        <label for="participant-name">Full name</label>
+        <input id="participant-name" name="name" type="text" minlength="2" maxlength="80"
+               autocomplete="name" placeholder="Enter your full name" required>
+        <button type="submit">Register</button>
+        <p id="registration-message" class="message" role="status"></p>
+      </form>
+
+      <section id="pending-panel" class="status-card hidden" aria-live="polite">
+        <span class="status-dot pending-dot"></span>
+        <h3>Waiting for approval</h3>
+        <p class="muted">Your registration has been received. Please wait for the administrator to approve you.</p>
+        <p class="small muted">Keep this page open. Your status will update automatically.</p>
+      </section>
+
+      <section id="approved-panel" class="status-card hidden" aria-live="polite">
+        <span class="status-dot approved-dot"></span>
+        <h3>You are approved!</h3>
+        <p id="approved-name" class="muted"></p>
+        <button id="start-button" type="button">Start assessment</button>
+        <p class="small muted">The assessment will appear here once it has been published by the administrator.</p>
+      </section>
+
+      <section id="rejected-panel" class="status-card hidden" aria-live="polite">
+        <span class="status-dot rejected-dot"></span>
+        <h3>Registration not approved</h3>
+        <p class="muted">Please contact the session administrator for assistance.</p>
+      </section>
+
+      <p id="error-message" class="message error" role="alert"></p>
+    </section>
+
+    <footer>TBARC · Online Assessment</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
