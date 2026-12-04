@@ -1,38 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TBARC Assessment · Admin</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="page-shell">
-    <header class="site-header">
-      <div class="brand-mark">T</div>
-      <div><p class="eyebrow">TBARC</p><h1>Assessment Administration</h1></div>
-    </header>
-    <section class="panel">
-      <h2>Administrator login</h2>
-      <p class="muted">Sign in with the administrator account created in Firebase Authentication.</p>
-      <form id="admin-login-form" class="stack">
-        <label for="admin-email">Email address</label>
-        <input id="admin-email" type="email" autocomplete="username" required>
-        <label for="admin-password">Password</label>
-        <input id="admin-password" type="password" autocomplete="current-password" required>
-        <button type="submit">Sign in</button>
-      </form>
-      <p id="admin-message" class="message" role="status"></p>
-      <section id="admin-dashboard" class="hidden">
-        <div class="row-between">
-          <h3>Participant registrations</h3>
-          <button id="admin-logout" type="button" class="secondary-button">Sign out</button>
-        </div>
-        <div id="participant-list" class="notice">Loading registrations…</div>
-      </section>
-    </section>
-    <footer>TBARC · Administrator area</footer>
-  </main>
-  <script type="module" src="admin.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TBARC Assessment · Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="page-shell">
+<header class="site-header"><div class="brand-mark">T</div><div><p class="eyebrow">TBARC</p><h1>Assessment Administration</h1></div></header>
+<section class="panel">
+<div id="login-section"><h2>Administrator login</h2><p class="muted">Sign in with your administrator account.</p>
+<form id="admin-login-form" class="stack"><label for="admin-email">Email address</label><input id="admin-email" type="email" required>
+<label for="admin-password">Password</label><input id="admin-password" type="password" required><button type="submit">Sign in</button></form></div>
+<section id="admin-dashboard" class="hidden">
+<div class="row-between"><div><p class="eyebrow">Control panel</p><h2>Dashboard</h2></div><button id="admin-logout" class="secondary-button" type="button">Sign out</button></div>
+<p id="admin-message" class="message" role="status"></p>
+<section class="admin-section"><h3>Participant registrations</h3><div id="participant-list" class="notice">Loading registrations…</div></section>
+<section class="admin-section"><h3>Create an assessment</h3><form id="assessment-form" class="stack">
+<label for="assessment-title">Assessment title</label><input id="assessment-title" maxlength="120" required placeholder="e.g. Biodiversity Awareness Quiz">
+<label for="assessment-instructions">Instructions</label><textarea id="assessment-instructions" rows="3" maxlength="1000"></textarea>
+<label for="assessment-duration">Duration (minutes)</label><input id="assessment-duration" type="number" min="1" max="180" value="10" required>
+<button type="submit">Create assessment</button></form></section>
+<section class="admin-section"><h3>Assessment management</h3><div id="assessment-list" class="notice">Loading assessments…</div></section>
+<section id="question-section" class="admin-section hidden"><h3 id="question-heading">Add questions</h3>
+<p class="muted small">Image questions use a public image URL for now; Firebase Storage is not required.</p>
+<form id="question-form" class="stack">
+<label for="question-type">Question type</label><select id="question-type"><option value="mcq">Multiple choice</option><option value="true_false">True / False</option><option value="image_mcq">Image-based multiple choice</option></select>
+<label for="question-prompt">Question</label><textarea id="question-prompt" rows="3" maxlength="1000" required></textarea>
+<div id="image-url-wrap" class="hidden"><label for="question-image-url">Image URL</label><input id="question-image-url" type="url" placeholder="https://example.com/image.jpg"></div>
+<div id="options-wrap"><label>Answer options</label><input class="question-option" id="option-0" placeholder="Option A"><input class="question-option" id="option-1" placeholder="Option B"><input class="question-option" id="option-2" placeholder="Option C (optional)"><input class="question-option" id="option-3" placeholder="Option D (optional)"></div>
+<label for="correct-answer">Correct answer</label><select id="correct-answer"></select>
+<label for="question-marks">Marks</label><input id="question-marks" type="number" min="1" max="100" value="1" required>
+<button type="submit">Save question</button></form><p id="question-message" class="message"></p></section>
+</section><p id="global-error" class="message error" role="alert"></p></section><footer>TBARC · Administrator area</footer></main>
+<script type="module" src="admin.js"></script></body></html>
